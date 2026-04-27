@@ -1,1 +1,95 @@
-<p>quien-soy works!</p>
+<div class="container py-5">
+
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h1 class="display-5 fw-bold">¿Quién soy?</h1>
+        <p class="text-muted">Conocé al desarrollador detrás de la Sala de Juegos</p>
+      </div>
+    </div>
+  
+    @if (profile$ | async; as profile) {
+      <div class="row g-4 mb-5">
+  
+        <div class="col-md-4 text-center">
+          <img
+            [src]="profile.avatar_url"
+            [alt]="profile.name || profile.login"
+            class="rounded-circle img-fluid shadow mb-3"
+            style="max-width: 180px;"
+          />
+          <h2 class="h4 fw-bold">{{ profile.name || profile.login }}</h2>
+          @if (profile.bio) {
+            <p class="text-muted fst-italic">{{ profile.bio }}</p>
+          }
+          <a [href]="profile.html_url" target="_blank" rel="noopener" class="btn btn-dark btn-sm">
+            Ver en GitHub
+          </a>
+        </div>
+  
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h5 fw-bold mb-3">Datos personales</h3>
+              <ul class="list-unstyled">
+                <li class="mb-2"><strong>Nombre:</strong> Ignacio Martinez Katzky</li>
+                <li class="mb-2"><strong>Edad:</strong> 22 años</li>
+                <li class="mb-2"><strong>Carrera:</strong> Tecnicatura en Programación</li>
+                <li class="mb-2"><strong>Institución:</strong> UTN Avellaneda</li>
+                <li class="mb-2"><strong>Trabajo:</strong> Desarrollador en Accusys Technology</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h5 fw-bold mb-3">GitHub Stats</h3>
+              <ul class="list-unstyled">
+                <li class="mb-2"><strong>Usuario:</strong> &#64;{{ profile.login }}</li>
+                <li class="mb-2"><strong>Repositorios:</strong> {{ profile.public_repos }}</li>
+                <li class="mb-2"><strong>Seguidores:</strong> {{ profile.followers }}</li>
+                <li class="mb-2"><strong>Seguidos:</strong> {{ profile.following }}</li>
+                @if (profile.location) {
+                  <li class="mb-2"><strong>Ubicación:</strong> {{ profile.location }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+  
+      </div>
+    } @else {
+      <div class="text-center py-5">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-3 text-muted">Cargando perfil de GitHub...</p>
+      </div>
+    }
+  
+    <div class="row">
+      <div class="col-12">
+        <div class="card border-0 text-white shadow" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold mb-3">Mi juego propio: Numdle</h2>
+            <p class="lead">
+              Un Wordle pero con números. Cada 4 horas se genera un número secreto de 4 dígitos único para todos los jugadores.
+            </p>
+            <h5 class="fw-bold mt-3">¿Cómo se juega?</h5>
+            <ul>
+              <li>El sistema genera un número de 4 dígitos sin repetidos cada 4 horas.</li>
+              <li>Tenés 6 intentos para adivinarlo.</li>
+              <li>Después de cada intento, cada dígito se colorea:</li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <span class="badge bg-success p-2">Verde — dígito correcto en posición correcta</span>
+              <span class="badge bg-warning text-dark p-2">Amarillo — dígito correcto, posición incorrecta</span>
+              <span class="badge bg-secondary p-2">Gris — el dígito no está en el número</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  </div>
