@@ -6,4 +6,12 @@ import { Component } from '@angular/core';
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
-export class Login {}
+export class Login {
+  email = '';
+  password = '';
+
+  onSubmit(): void {
+    // TODO Sprint 2: integrar Supabase auth.signInWithPassword
+    console.log('Login submit:', { email: this.email });
+  }
+}

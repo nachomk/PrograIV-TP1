@@ -1,1 +1,78 @@
-<p>register works!</p>
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="card-title text-center mb-4">Crear cuenta</h2>
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form-control"
+                [(ngModel)]="nombre"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="apellido" class="form-label">Apellido</label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                class="form-control"
+                [(ngModel)]="apellido"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="edad" class="form-label">Edad</label>
+              <input
+                type="number"
+                id="edad"
+                name="edad"
+                class="form-control"
+                [(ngModel)]="edad"
+                min="13"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="emailReg" class="form-label">Correo</label>
+              <input
+                type="email"
+                id="emailReg"
+                name="email"
+                class="form-control"
+                [(ngModel)]="email"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label for="passwordReg" class="form-label">Contraseña</label>
+              <input
+                type="password"
+                id="passwordReg"
+                name="password"
+                class="form-control"
+                [(ngModel)]="password"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-4">
+            Registrarme
+          </button>
+        </form>
+
+        <p class="text-center mt-3 mb-0 text-muted small">
+          ¿Ya tenés cuenta? <a routerLink="/auth/login">Iniciá sesión</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
