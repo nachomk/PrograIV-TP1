@@ -1,1 +1,19 @@
-<p>error works!</p>
+<section class="error">
+    <mat-card class="error__card">
+      <mat-card-content class="error__content">
+        <mat-icon class="error__icon">error_outline</mat-icon>
+        <h1 class="error__code">404</h1>
+        <h2 class="error__title">Página no encontrada</h2>
+        <p class="error__message">
+          La página que buscás no existe o fue movida.
+        </p>
+  
+        <div class="error__actions">
+          <a mat-flat-button color="primary" routerLink="/">
+            <mat-icon>home</mat-icon>
+            Volver al inicio
+          </a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>

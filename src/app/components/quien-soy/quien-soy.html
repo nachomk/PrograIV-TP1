@@ -1,0 +1,93 @@
+<section class="quien-soy">
+    @if (user$ | async; as user) {
+      <mat-card class="quien-soy__card">
+        <mat-card-header>
+          <img mat-card-avatar [src]="user.avatar_url" [alt]="user.login" />
+          <mat-card-title>{{ user.name || user.login }}</mat-card-title>
+          <mat-card-subtitle>&#64;{{ user.login }}</mat-card-subtitle>
+        </mat-card-header>
+  
+        <mat-card-content>
+          
+          <p class="quien-soy__bio">Desarrollador de Software en Accusys Technology</p>
+          
+  
+          <!-- LINEA VERTICAL PARA SEPARAR CAMPOSS -->
+          <mat-divider />
+  
+          <ul class="quien-soy__info">
+            <li>
+              <mat-icon>folder</mat-icon>
+              {{ user.public_repos }} repositorios públicos
+            </li>
+            <li>
+              <mat-icon>group</mat-icon>
+              {{ user.followers }} seguidores · {{ user.following }} siguiendo
+            </li>
+            <li>
+              <mat-icon>calendar_today</mat-icon>
+              En GitHub desde {{ user.created_at | date: 'longDate' }}
+            </li>
+          </ul>
+        </mat-card-content>
+  
+        <mat-card-actions>
+          <a mat-flat-button color="primary" [href]="user.html_url" target="_blank">
+            <mat-icon>open_in_new</mat-icon>
+            Ver perfil en GitHub
+          </a>
+        </mat-card-actions>
+      </mat-card>
+  
+      <mat-card class="quien-soy__juego">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>extension</mat-icon>
+          <mat-card-title>Mi juego propio: Numberdle</mat-card-title>
+          <mat-card-subtitle>Un Wordle, pero con números</mat-card-subtitle>
+        </mat-card-header>
+  
+        <mat-card-content>
+          <p>
+            <strong>Numberdle</strong> es una variante del clásico <em>Wordle</em>
+            en la que el objetivo no es adivinar una palabra, sino una secuencia
+            de <strong>4 dígitos</strong>.
+          </p>
+  
+          <h3>Cómo se juega</h3>
+          <ol>
+            <li>Tenés <strong>6 intentos</strong> para adivinar la combinación secreta.</li>
+            <li>Cada intento consiste en ingresar 4 dígitos del 0 al 9.</li>
+            <li>
+              Al confirmar, cada celda se pinta según el resultado:
+              <ul>
+                <li><strong>Verde</strong>: el dígito es correcto y está en la posición correcta.</li>
+                <li><strong>Amarillo</strong>: el dígito está en el número, pero en otra posición.</li>
+                <li><strong>Gris</strong>: el dígito no está en el número.</li>
+              </ul>
+            </li>
+            <li>Ganás si acertás los 4 dígitos antes de quedarte sin intentos.</li>
+          </ol>
+  
+          <h3>¿Por qué este juego?</h3>
+          <p>
+            Quería un desafío que combine <strong>lógica matemática</strong> con
+            la mecánica adictiva de Wordle. Los números agregan un nivel extra:
+            al ser solo 10 posibilidades por celda, hay que pensar combinatoria
+            y descartar de forma estratégica.
+          </p>
+        </mat-card-content>
+      </mat-card>
+    } @else if (errorMensaje) {
+      <mat-card class="quien-soy__error">
+        <mat-card-content>
+          <mat-icon>error_outline</mat-icon>
+          <p>{{ errorMensaje }}</p>
+        </mat-card-content>
+      </mat-card>
+    } @else {
+      <div class="quien-soy__loader">
+        <mat-progress-spinner mode="indeterminate" diameter="60" />
+        <p>Cargando datos desde GitHub...</p>
+      </div>
+    }
+  </section>

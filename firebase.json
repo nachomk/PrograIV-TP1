@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist/progra-iv/browser",
+    "public": "public",
     "ignore": [
       "firebase.json",
       "**/.*",

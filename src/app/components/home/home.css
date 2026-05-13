@@ -1,0 +1,106 @@
+.home {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  
+  .home__hero {
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .home__hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .home__hero-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    color: var(--color-primario);
+  }
+  
+  .home__title {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--color-texto-oscuro);
+  }
+  
+  .home__subtitle {
+    max-width: 600px;
+    margin: 0;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.6;
+  }
+  
+  .home__actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .home__juegos-title {
+    font-size: 1.5rem;
+    color: var(--color-texto-claro);
+    margin: 0;
+  }
+  
+  .home__juegos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .home__juego-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .home__juego-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .home__juego-content {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .home__juego-icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-primario);
+  }
+  
+  .home__juego-nombre {
+    margin: 0;
+    color: var(--color-texto-oscuro);
+  }
+  
+  .home__juego-descripcion {
+    margin: 0;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 0.9rem;
+  }
+
+  .home__juego-link {
+    text-decoration: none;
+    color: inherit;
+  }
+  .home__juego-card--proximo {
+    opacity: 0.55;
+    filter: grayscale(40%);
+    cursor: not-allowed;
+  }

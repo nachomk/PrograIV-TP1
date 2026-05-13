@@ -1,0 +1,36 @@
+.nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.nav-bar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.nav-bar__spacer {
+    flex: 1 1 auto;
+}
+
+.active {
+    background-color: rgba(255, 255, 255, 0.18);
+    font-weight: 600;
+}
+
+.nav-bar__user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}

@@ -1,0 +1,51 @@
+.quien-soy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .quien-soy__loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem;
+  }
+  
+  .quien-soy__error {
+    background-color: #ffebee;
+  }
+  
+  .quien-soy__card,
+  .quien-soy__juego {
+    width: 100%;
+  }
+  
+  .quien-soy__bio {
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.7);
+    margin: 1rem 0;
+  }
+  
+  .quien-soy__info {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .quien-soy__info li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .quien-soy__info mat-icon {
+    color: rgba(0, 0, 0, 0.54);
+  }

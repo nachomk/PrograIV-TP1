@@ -1,0 +1,105 @@
+<section class="login">
+    <mat-card class="login__card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>login</mat-icon>
+        <mat-card-title>Iniciar sesión</mat-card-title>
+        <mat-card-subtitle>Ingresá con tu cuenta para jugar</mat-card-subtitle>
+      </mat-card-header>
+  
+      <mat-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="enviar()" class="login__form">
+          <mat-form-field appearance="outline">
+            <mat-label>Correo electrónico</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="ejemplo@correo.com"
+              autocomplete="email"
+            />
+            <mat-icon matSuffix>mail</mat-icon>
+            @if (email?.hasError('required') && email?.touched) {
+              <mat-error>El correo es obligatorio</mat-error>
+            }
+            @if (email?.hasError('email') && email?.touched) {
+              <mat-error>Formato de correo inválido</mat-error>
+            }
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline">
+            <mat-label>Contraseña</mat-label>
+            <input
+              matInput
+              type="password"
+              formControlName="clave"
+              autocomplete="current-password"
+            />
+            <mat-icon matSuffix>lock</mat-icon>
+            @if (clave?.hasError('required') && clave?.touched) {
+              <mat-error>La contraseña es obligatoria</mat-error>
+            }
+            @if (clave?.hasError('minlength') && clave?.touched) {
+              <mat-error>Mínimo 6 caracteres</mat-error>
+            }
+          </mat-form-field>
+  
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            class="login__submit"
+            [disabled]="loginForm.invalid || cargando"
+          >
+            @if (cargando) {
+              <mat-icon>hourglass_empty</mat-icon>
+              Ingresando...
+            } @else {
+              <mat-icon>login</mat-icon>
+              Ingresar
+            }
+          </button>
+        </form>
+  
+        <div class="login__quick-access">
+          <p class="login__quick-title">
+            <mat-icon>flash_on</mat-icon>
+            Acceso rápido (para los profes)
+          </p>
+          <div class="login__quick-buttons">
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="loginRapido('profe1@test.com', 'profe1234')"
+              [disabled]="cargando"
+            >
+              <mat-icon>person</mat-icon>
+              Profe 1
+            </button>
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="loginRapido('profe2@test.com', 'profe1234')"
+              [disabled]="cargando"
+            >
+              <mat-icon>person</mat-icon>
+              Profe 2
+            </button>
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="loginRapido('profe3@test.com', 'profe1234')"
+              [disabled]="cargando"
+            >
+              <mat-icon>person</mat-icon>
+              Profe 3
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+  
+      <mat-card-actions class="login__actions">
+        <span>¿No tenés cuenta?</span>
+        <a mat-button color="primary" routerLink="/registro">Registrate</a>
+      </mat-card-actions>
+    </mat-card>
+  </section>

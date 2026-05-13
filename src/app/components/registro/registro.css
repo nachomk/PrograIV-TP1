@@ -1,0 +1,51 @@
+.registro {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 64px);
+    padding: 2rem 1rem;
+  }
+  
+  .registro__card {
+    width: 100%;
+    max-width: 520px;
+    padding: 1rem;
+  }
+  
+  .registro__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  
+  .registro__form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  .registro__submit {
+    margin-top: 1rem;
+    height: 48px;
+    font-size: 1rem;
+  }
+  
+  .registro__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  
+  .registro mat-card-title,
+  .registro mat-card-subtitle {
+    color: var(--color-texto-oscuro);
+  }
+  
+  @media (max-width: 480px) {
+    .registro__form-row {
+      grid-template-columns: 1fr;
+    }
+  }

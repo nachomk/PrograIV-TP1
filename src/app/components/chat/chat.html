@@ -1,0 +1,51 @@
+<section class="chat">
+    <mat-card class="chat__card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>chat</mat-icon>
+        <mat-card-title>Sala de Chat</mat-card-title>
+        <mat-card-subtitle>Conversá con todos los usuarios conectados</mat-card-subtitle>
+      </mat-card-header>
+  
+      <mat-card-content class="chat__content">
+  
+        <div class="chat__lista" #listaMensajes>
+          @for (msg of mensajes$ | async; track msg.id) {
+            <div
+              class="chat__mensaje"
+              [class.chat__mensaje--propio]="msg.email_usuario === emailActual"
+            >
+              <div class="chat__autor">{{ msg.nombre_usuario }}</div>
+              <div class="chat__texto">{{ msg.mensaje }}</div>
+              <div class="chat__hora">{{ msg.fecha | date:'HH:mm' }}</div>
+            </div>
+          } @empty {
+            <p class="chat__vacio">Todavía no hay mensajes. ¡Empezá la conversación!</p>
+          }
+        </div>
+  
+        <form class="chat__form" (ngSubmit)="enviar()">
+          <mat-form-field appearance="outline" class="chat__input">
+            <mat-label>Escribí un mensaje</mat-label>
+            <input
+              matInput
+              type="text"
+              name="nuevoMensaje"
+              [(ngModel)]="nuevoMensaje"
+              [disabled]="enviando"
+              maxlength="500"
+            />
+          </mat-form-field>
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            [disabled]="!nuevoMensaje.trim() || enviando"
+          >
+            <mat-icon>send</mat-icon>
+            Enviar
+          </button>
+        </form>
+  
+      </mat-card-content>
+    </mat-card>
+  </section>

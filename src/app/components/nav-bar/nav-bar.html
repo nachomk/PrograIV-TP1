@@ -1,0 +1,41 @@
+<mat-toolbar color="primary" class="nav-bar">
+    <a routerLink="/" class="nav-bar__brand">
+      <mat-icon>sports_esports</mat-icon>
+      <span>Sala de Juegos</span>
+    </a>
+  
+    <span class="nav-bar__spacer"></span>
+  
+    <a mat-button routerLink="/">Home</a>
+  
+    <a mat-button routerLink="/quien-soy" routerLinkActive="active">
+      Quién Soy
+    </a>
+  
+    @if (sesion$ | async; as sesion) {
+        <a mat-button routerLink="/chat" routerLinkActive="active">
+          <mat-icon>chat</mat-icon>
+          Chat
+        </a>
+        <span class="nav-bar__user">
+          <mat-icon>account_circle</mat-icon>
+          {{ usuarioInfo?.nombre || sesion.user.email }}
+      </span>
+      <button mat-stroked-button (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon>
+        Cerrar sesión
+      </button>
+    } @else {
+      <a mat-button routerLink="/login" routerLinkActive="active">
+        Iniciar Sesión
+      </a>
+      <a
+        mat-flat-button
+        color="accent"
+        routerLink="/registro"
+        routerLinkActive="active"
+      >
+        Registrarse
+      </a>
+    }
+  </mat-toolbar>

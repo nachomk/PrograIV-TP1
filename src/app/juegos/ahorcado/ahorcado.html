@@ -1,0 +1,55 @@
+<section class="ahorcado">
+    <mat-card class="ahorcado__card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>spellcheck</mat-icon>
+        <mat-card-title>Ahorcado</mat-card-title>
+        <mat-card-subtitle>Adiviná la palabra antes de quedarte sin vidas</mat-card-subtitle>
+      </mat-card-header>
+  
+      <mat-card-content class="ahorcado__content">
+  
+        <div class="ahorcado__vidas">
+          @for (i of vidasArray; track i) {
+            <mat-icon [class.ahorcado__corazon--perdido]="i < errores">
+              {{ i < errores ? 'heart_broken' : 'favorite' }}
+            </mat-icon>
+          }
+        </div>
+  
+        <div class="ahorcado__palabra">
+          @for (letra of letrasReveladas; track $index) {
+            <span class="ahorcado__letra">{{ letra }}</span>
+          }
+        </div>
+  
+        <div class="ahorcado__teclado">
+          @for (letra of abecedario; track letra) {
+            <button
+              mat-stroked-button
+              class="ahorcado__tecla"
+              [disabled]="letraFueIntentada(letra) || partidaTerminada"
+              (click)="presionarLetra(letra)"
+            >
+              {{ letra }}
+            </button>
+          }
+        </div>
+  
+        @if (partidaTerminada) {
+          <div class="ahorcado__resultado">
+            @if (gano) {
+              <h2>¡Ganaste! La palabra era {{ palabra }}</h2>
+            } @else {
+              <h2>Perdiste. La palabra era {{ palabra }}</h2>
+            }
+            <p>Tiempo: {{ tiempoFinSegundos }} segundos</p>
+            <button mat-flat-button color="primary" (click)="iniciarPartida()">
+              <mat-icon>refresh</mat-icon>
+              Nueva partida
+            </button>
+          </div>
+        }
+  
+      </mat-card-content>
+    </mat-card>
+  </section>

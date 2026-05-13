@@ -1,1 +1,71 @@
-<p>home works!</p>
+<section class="home">
+    @if (sesion$ | async; as sesion) {
+    <mat-card class="home__hero">
+        <mat-card-content class="home__hero-content">
+            <mat-icon class="home__hero-icon">waving_hand</mat-icon>
+            <h1 class="home__title">
+                ¡Hola, {{ usuarioInfo?.nombre }}!
+            </h1>
+            <p class="home__subtitle">
+                Bienvenido de vuelta. Elegí un juego y empezá a jugar.
+            </p>
+
+            <div class="home__actions">
+                <button mat-stroked-button color="warn" (click)="cerrarSesion()">
+                    <mat-icon>logout</mat-icon>
+                    Cerrar sesión
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    } @else {
+    <mat-card class="home__hero">
+        <mat-card-content class="home__hero-content">
+            <mat-icon class="home__hero-icon">sports_esports</mat-icon>
+            <h1 class="home__title">Bienvenido a la Sala de Juegos</h1>
+            <p class="home__subtitle">
+                Medí tus capacidades cognitivas y motrices con nuestros juegos.
+                Registrate o iniciá sesión para empezar a jugar y guardar tus
+                estadísticas.
+            </p>
+
+            <div class="home__actions">
+                <a mat-flat-button color="primary" routerLink="/registro">
+                    <mat-icon>person_add</mat-icon>
+                    Crear cuenta
+                </a>
+                <a mat-stroked-button routerLink="/login">
+                    <mat-icon>login</mat-icon>
+                    Iniciar sesión
+                </a>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    }
+
+    <h2 class="home__juegos-title">Juegos disponibles</h2>
+
+    <div class="home__juegos-grid">
+        @for (juego of juegos; track juego.nombre) {
+        @if (juego.disponible) {
+        <a [routerLink]="juego.ruta" class="home__juego-link">
+            <mat-card class="home__juego-card">
+                <mat-card-content class="home__juego-content">
+                    <mat-icon class="home__juego-icon">{{ juego.icono }}</mat-icon>
+                    <h3 class="home__juego-nombre">{{ juego.nombre }}</h3>
+                    <p class="home__juego-descripcion">{{ juego.descripcion }}</p>
+                </mat-card-content>
+            </mat-card>
+        </a>
+        } @else {
+        <mat-card class="home__juego-card home__juego-card--proximo">
+            <mat-card-content class="home__juego-content">
+                <mat-icon class="home__juego-icon">construction</mat-icon>
+                <h3 class="home__juego-nombre">{{ juego.nombre }}</h3>
+                <p class="home__juego-descripcion">{{ juego.descripcion }}</p>
+            </mat-card-content>
+        </mat-card>
+        }
+        }
+    </div>
+</section>
