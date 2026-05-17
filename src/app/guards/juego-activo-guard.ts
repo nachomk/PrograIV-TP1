@@ -1,5 +1,9 @@
 import { CanDeactivateFn } from '@angular/router';
 import { JuegoActivable } from '../clases/juego-activable';
+import { inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Alerts } from '../components/alerts/alerts';
+import { map } from 'rxjs';
 
 export const juegoActivoGuard: CanDeactivateFn<JuegoActivable> = (
   component,
@@ -10,5 +14,12 @@ export const juegoActivoGuard: CanDeactivateFn<JuegoActivable> = (
   if (!component.partidaActiva()) {
     return true;
   }
-  return confirm('Hay una partida en curso. ¿Querés salir de todos modos?');
-};
+  const dialog = inject(MatDialog);
+  return dialog
+    .open(Alerts, {
+      width: '380px',
+      disableClose: true,
+    })
+    .afterClosed()
+    .pipe(map((salir) => salir === true));
+  };

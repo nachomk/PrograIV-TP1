@@ -7,7 +7,7 @@ import { JuegosRoutingModule } from './juegos-routing-module';
 import { Ahorcado } from './ahorcado/ahorcado';
 import { MayorMenor } from './mayor-menor/mayor-menor';
 @NgModule({
-  declarations: [Ahorcado, MayorMenor],
+  declarations: [],
   imports: [
     CommonModule,
     JuegosRoutingModule,

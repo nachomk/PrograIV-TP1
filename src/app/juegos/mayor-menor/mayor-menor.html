@@ -1,64 +1,70 @@
 <section class="mayor-menor">
-    <mat-card class="mayor-menor__card">
-      <mat-card-header>
-        <mat-icon mat-card-avatar>casino</mat-icon>
-        <mat-card-title>Mayor o Menor</mat-card-title>
-        <mat-card-subtitle>Predecí si la próxima carta será mayor o menor</mat-card-subtitle>
-      </mat-card-header>
-  
-      <mat-card-content class="mayor-menor__content">
-  
-        <div class="mayor-menor__stats">
-          <span>Aciertos: <strong>{{ aciertos }}</strong></span>
-          <span>Cartas restantes: <strong>{{ cartasRestantes }}</strong></span>
-        </div>
-  
-        @if (cargando && !cartaActual) {
-          <div class="mayor-menor__cargando">Cargando mazo...</div>
-        } @else if (cartaActual) {
-          <img
-            [src]="cartaActual.image"
-            [alt]="cartaActual.code"
-            class="mayor-menor__carta"
-          />
+  <aside class="mayor-menor__leyenda-panel" aria-label="Valores de las cartas">
+    <h3 class="mayor-menor__leyenda-titulo">Valores</h3>
+    <ul class="mayor-menor__leyenda-lista">
+      <li><strong>As</strong> = 1</li>
+      <li><strong>J</strong> = 10</li>
+      <li><strong>Q</strong> = 11</li>
+      <li><strong>K</strong> = 12</li>
+      <li>Números = su valor</li>
+    </ul>
+  </aside>
+
+  <mat-card class="mayor-menor__card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>casino</mat-icon>
+      <mat-card-title>Mayor o Menor</mat-card-title>
+      <mat-card-subtitle>Predecí si la próxima carta será mayor o menor</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="mayor-menor__content">
+      <div class="mayor-menor__vidas">
+        @for (i of vidasArray; track i) {
+        <mat-icon [class.mayor-menor__corazon--perdido]="i >= vidas">
+          {{ i >= vidas ? 'heart_broken' : 'favorite' }}
+        </mat-icon>
         }
-  
-        @if (mensaje) {
-          <p class="mayor-menor__mensaje">{{ mensaje }}</p>
-        }
-  
-        @if (!partidaTerminada) {
-          <div class="mayor-menor__botones">
-            <button
-              mat-flat-button
-              color="primary"
-              [disabled]="cargando"
-              (click)="predecir('mayor')"
-            >
-              <mat-icon>arrow_upward</mat-icon>
-              Mayor
-            </button>
-            <button
-              mat-flat-button
-              color="accent"
-              [disabled]="cargando"
-              (click)="predecir('menor')"
-            >
-              <mat-icon>arrow_downward</mat-icon>
-              Menor
-            </button>
-          </div>
-        } @else {
-          <div class="mayor-menor__resultado">
-            <h2>{{ gano ? '¡Ganaste el mazo entero!' : 'Fin de partida' }}</h2>
-            <p>Cartas acertadas: <strong>{{ aciertos }}</strong></p>
-            <button mat-flat-button color="primary" (click)="iniciarPartida()">
-              <mat-icon>refresh</mat-icon>
-              Nueva partida
-            </button>
-          </div>
-        }
-  
-      </mat-card-content>
-    </mat-card>
-  </section>
+      </div>
+      <div class="mayor-menor__stats">
+        <p class="mayor-menor__leyenda">
+          Valores: As = 1 · J = 10 · Q = 11 · K = 12 · Números = su valor en la carta
+        </p>
+        <span>Aciertos: <strong>{{ aciertos }}</strong></span>
+        <span>Cartas restantes: <strong>{{ cartasRestantes }}</strong></span>
+      </div>
+
+      @if (cargando && !cartaActual) {
+      <div class="mayor-menor__cargando">Cargando mazo...</div>
+      } @else if (cartaActual) {
+      <img [src]="cartaActual.image" [alt]="cartaActual.code" class="mayor-menor__carta" />
+      }
+
+      @if (mensaje) {
+      <p class="mayor-menor__mensaje">{{ mensaje }}</p>
+      }
+
+      @if (!partidaTerminada) {
+      <div class="mayor-menor__botones">
+        <button mat-flat-button color="primary" [disabled]="cargando" (click)="predecir('mayor')">
+          <mat-icon>arrow_upward</mat-icon>
+          Mayor
+        </button>
+        <button mat-flat-button color="accent" [disabled]="cargando" (click)="predecir('menor')">
+          <mat-icon>arrow_downward</mat-icon>
+          Menor
+        </button>
+      </div>
+      } @else {
+      <div class="mayor-menor__resultado">
+        <h2>{{ gano ? '¡Ganaste el mazo entero!' : 'Fin de partida' }}</h2>
+        <p>Cartas acertadas: <strong>{{ aciertos }}</strong></p>
+        <button mat-flat-button color="primary" (click)="iniciarPartida()">
+          <mat-icon>refresh</mat-icon>
+          Nueva partida
+        </button>
+      </div>
+      }
+
+    </mat-card-content>
+  </mat-card>
+</section>

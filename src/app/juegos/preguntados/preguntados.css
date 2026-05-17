@@ -1,0 +1,116 @@
+.preguntados {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.preguntados__card {
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.preguntados__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+}
+
+.preguntados__categoria {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #f0eef9;
+    color: var(--color-primario);
+}
+
+.preguntados__barra {
+    border-radius: 4px;
+    height: 8px;
+}
+
+.preguntados__numero {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.preguntados__pregunta {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    color: var(--color-texto-oscuro);
+}
+
+.preguntados__opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.preguntados__boton {
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+    height: auto;
+    min-height: 48px;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* si la pregunta es correcta o si se equivoco el usuario y se debe ver cual era la correcta */
+.preguntados__boton--correcta {
+    background-color: #e8f5e9 !important;
+    border-color: #43a047 !important;
+    color: #2e7d32 !important;
+}
+
+/* si el usuario se equivoco de respuesta */
+.preguntados__boton--incorrecta {
+    background-color: #ffebee !important;
+    border-color: #e53935 !important;
+    color: #c62828 !important;
+}
+
+.preguntados__error {
+    color: #c62828;
+    text-align: center;
+}
+
+.preguntados__mensaje {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 0;
+}
+
+.preguntados__puntaje {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-primario);
+    margin: 0;
+}
+
+.preguntados__imagen {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f0f0f0;
+    display: block;
+    margin: 0 auto;
+}
+
+.preguntados__sin-imagen {
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.45);
+    text-align: center;
+    margin: 0;
+}

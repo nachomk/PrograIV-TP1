@@ -53,9 +53,8 @@ export class Login {
     await this.iniciarSesionConCredenciales(correo, clave);
   }
 
-  protected async loginRapido(correo: string, clave: string): Promise<void> {
+  protected loginRapido(correo: string, clave: string): void {
     this.loginForm.patchValue({ email: correo, clave: clave });
-    await this.iniciarSesionConCredenciales(correo, clave);
   }
 
   private async iniciarSesionConCredenciales(correo: string, clave: string): Promise<void> {

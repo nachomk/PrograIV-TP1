@@ -1,0 +1,57 @@
+<section class="preguntados">
+    <mat-card class="preguntados__card">
+        <mat-card-header>
+            <mat-icon mat-card-avatar>quiz</mat-icon>
+            <mat-card-title>Preguntados</mat-card-title>
+            <mat-card-subtitle>Respondé y sumá aciertos</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="preguntados__content">
+
+            @if (cargando) {
+            <p>Cargando preguntas...</p>
+
+            } @else if (error) {
+            <p class="preguntados__error">{{ error }}</p>
+
+            } @else if (partidaTerminada) {
+            <p class="preguntados__mensaje">{{ mensaje }}</p>
+            <p class="preguntados__puntaje">
+                Puntaje: {{ aciertos }} / {{ preguntas.length }}
+            </p>
+
+            } @else if (preguntaActual) {
+
+            <span class="preguntados__categoria">
+                {{ traducirCategoria(preguntaActual.category) }}
+            </span>
+
+            <mat-progress-bar class="preguntados__barra" mode="determinate" [value]="progreso"></mat-progress-bar>
+
+            <p class="preguntados__numero">
+                Pregunta {{ indiceActual + 1 }} de {{ preguntas.length }}
+            </p>
+
+
+            @if (preguntaActual.imageUrl) {
+            <img class="preguntados__imagen" [src]="preguntaActual.imageUrl" [alt]="preguntaActual.question" />
+            }
+
+            <h2 class="preguntados__pregunta">
+                {{ preguntaActual.question }}
+            </h2>
+
+            <div class="preguntados__opciones">
+                @for (opcion of opciones; track opcion.texto) {
+                <button mat-stroked-button class="preguntados__boton" [ngClass]="claseOpcion(opcion)"
+                    [disabled]="respondio" (click)="elegirOpcion(opcion)">
+                    {{ opcion.texto }}
+                </button>
+                }
+            </div>
+
+            }
+
+        </mat-card-content>
+    </mat-card>
+</section>

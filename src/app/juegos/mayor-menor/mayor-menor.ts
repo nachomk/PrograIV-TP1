@@ -4,10 +4,14 @@ import { Puntajes } from '../../services/puntaje';
 import { JuegoActivable } from '../../clases/juego-activable';
 import { Carta } from '../../clases/carta';
 import { Cartas } from '../../services/carta';
-
+import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'app-mayor-menor',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './mayor-menor.html',
   styleUrl: './mayor-menor.css',
 })
@@ -20,6 +24,9 @@ export class MayorMenor implements OnInit, JuegoActivable {
   protected gano = false;
   protected cargando = false;
   protected mensaje = '';
+  protected readonly vidasMax = 3;
+  protected vidas = 3;
+  protected readonly vidasArray = [0, 1, 2];
 
   constructor(
     private readonly cartas: Cartas,
@@ -39,6 +46,7 @@ export class MayorMenor implements OnInit, JuegoActivable {
     this.mensaje = '';
     this.cargando = true;
     this.cartaActual = null;
+    this.vidas = this.vidasMax;
 
     this.cartas.crearMazo().subscribe((mazo) => {
       this.deckId = mazo.deck_id;
@@ -81,8 +89,14 @@ export class MayorMenor implements OnInit, JuegoActivable {
             this.terminarPartida(true);
           }
         } else {
-          this.mensaje = `Fallaste. Era ${cartaNueva.value}`;
-          this.terminarPartida(false);
+          this.vidas--;
+          this.mensaje =
+            this.vidas > 0
+              ? `Incorrecto. Te quedan ${this.vidas} vidas.`
+              : `Sin vidas. La carta era ${cartaNueva.value}`;
+          if (this.vidas === 0) {
+            this.terminarPartida(false);
+          }
         }
         this.cdr.detectChanges();
       });
@@ -95,9 +109,9 @@ export class MayorMenor implements OnInit, JuegoActivable {
   private valorNumerico(valor: string): number {
     switch (valor) {
       case 'ACE': return 1;
-      case 'JACK': return 11;
-      case 'QUEEN': return 12;
-      case 'KING': return 13;
+      case 'JACK': return 10;
+      case 'QUEEN': return 11;
+      case 'KING': return 12;
       default: return parseInt(valor, 10);
     }
   }

@@ -17,6 +17,10 @@
           <mat-icon>chat</mat-icon>
           Chat
         </a>
+        <a mat-button routerLink="/resultados" routerLinkActive="active">
+          <mat-icon>leaderboard</mat-icon>
+          Puntajes
+        </a>
         <span class="nav-bar__user">
           <mat-icon>account_circle</mat-icon>
           {{ usuarioInfo?.nombre || sesion.user.email }}

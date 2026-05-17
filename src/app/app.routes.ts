@@ -31,6 +31,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: 'resultados',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/resultados/resultados')
+        .then(c => c.Resultados)
+  },
+  {
     path: '**',
     loadComponent: () => import('./components/error/error').then((m) => m.Error),
   },

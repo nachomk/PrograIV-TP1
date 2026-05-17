@@ -9,7 +9,7 @@
       <mat-card-content class="chat__content">
   
         <div class="chat__lista" #listaMensajes>
-          @for (msg of mensajes$ | async; track msg.id) {
+          @for (msg of mensajes(); track msg.id) {            
             <div
               class="chat__mensaje"
               [class.chat__mensaje--propio]="msg.email_usuario === emailActual"

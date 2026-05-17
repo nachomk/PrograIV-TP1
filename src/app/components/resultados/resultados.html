@@ -1,0 +1,64 @@
+<section class="resultados">
+    <h1 class="resultados__titulo">Rankings de juegos</h1>
+    <p class="resultados__subtitulo">
+      Mejores puntajes registrados, de mayor a menor.
+    </p>
+    <div class="resultados__grid">
+      @for (juego of puntajesPorJuego | keyvalue; track juego.key) {
+        <mat-card class="resultados__card">
+          <mat-card-content>
+            <div class="resultados__card-cabecera">
+              @switch (juego.key) {
+                @case ('ahorcado') {
+                  <span class="material-icons resultados__icono">spellcheck</span>
+                  <h3 class="resultados__nombre">Ahorcado</h3>
+                }
+                @case ('mayor-menor') {
+                  <span class="material-icons resultados__icono">casino</span>
+                  <h3 class="resultados__nombre">Mayor o Menor</h3>
+                }
+                @case ('preguntados') {
+                  <span class="material-icons resultados__icono">quiz</span>
+                  <h3 class="resultados__nombre">Preguntados</h3>
+                }
+                @case ('numberdle') {
+                  <span class="material-icons resultados__icono">pin</span>
+                  <h3 class="resultados__nombre">Numberdle</h3>
+                }
+                @default {
+                  <span class="material-icons resultados__icono">sports_esports</span>
+                  <h3 class="resultados__nombre">{{ juego.key | titlecase }}</h3>
+                }
+              }
+            </div>
+            <p class="resultados__cantidad">
+              {{ juego.value.length }}
+              {{ juego.value.length === 1 ? 'partida' : 'partidas' }}
+            </p>
+            @if (juego.value.length > 0) {
+              <table class="resultados__tabla">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Jugador</th>
+                    <th>Puntos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (puntaje of juego.value; track puntaje.id; let i = $index) {
+                    <tr>
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ puntaje.email_usuario }}</td>
+                      <td>{{ puntaje.puntos }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <p class="resultados__vacio">Todavía no hay puntajes.</p>
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>

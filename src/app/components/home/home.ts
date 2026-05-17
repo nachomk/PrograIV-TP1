@@ -31,8 +31,8 @@ export class Home implements OnInit {
   protected readonly juegos = [
     { nombre: 'Ahorcado', icono: 'spellcheck', descripcion: 'Adiviná la palabra antes de quedarte sin intentos.', ruta: '/juegos/ahorcado', disponible: true },
     { nombre: 'Mayor o Menor', icono: 'casino', descripcion: 'Predecí si la próxima carta es mayor o menor.', ruta: '/juegos/mayor-menor', disponible: true },
-    { nombre: 'Preguntados', icono: 'quiz', descripcion: 'Respondé preguntas de cultura general. (Sprint 4)', ruta: '/juegos/preguntados', disponible: false },
-    { nombre: 'Numberdle', icono: 'pin', descripcion: 'Mi juego propio: un Wordle con números. (Sprint 4)', ruta: '/juegos/numberdle', disponible: false },
+    { nombre: 'Preguntados', icono: 'quiz', descripcion: 'Respondé preguntas de cultura general. (Sprint 4)', ruta: '/juegos/preguntados', disponible: true },
+    { nombre: 'Numberdle', icono: 'pin', descripcion: 'Mi juego propio: un Wordle con números. (Sprint 4)', ruta: '/juegos/numberdle', disponible: true },
   ];
 
   async ngOnInit(): Promise<void> {

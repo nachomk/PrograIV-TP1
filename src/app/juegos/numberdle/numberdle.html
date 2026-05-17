@@ -1,0 +1,70 @@
+<section class="numberdle">
+    <mat-card class="numberdle__card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>pin</mat-icon>
+        <mat-card-title>Numberdle</mat-card-title>
+        <mat-card-subtitle>Adiviná el número de 5 dígitos en 6 intentos</mat-card-subtitle>
+      </mat-card-header>
+  
+      <mat-card-content class="numberdle__content">
+  
+        <p class="numberdle__info">
+          Intento {{ intentos.length }} / {{ maxIntentos }}
+        </p>
+  
+        @for (fila of intentos; track $index) {
+          <div class="numberdle__fila">
+            @for (estado of fila.estados; track $index; let j = $index) {
+              <span
+                class="numberdle__celda numberdle__celda--{{ estado }}"
+              >
+                {{ fila.digitos[j] }}
+              </span>
+            }
+            </div>
+        }
+  
+        @if (!partidaTerminada) {
+          <div class="numberdle__entrada">
+            @for (i of indicesDigitos; track i) {
+                <input
+                #inputDigito
+                class="numberdle__input"
+                type="text"
+                inputmode="numeric"
+                maxlength="1"
+                autocomplete="off"
+                [value]="entradaActual[i]"
+                (input)="onDigitoInput(i, $event)"
+                (keydown)="onDigitoKeydown(i, $event)"
+              />
+            }
+  
+          @if (errorEntrada) {
+            <p class="numberdle__error">{{ errorEntrada }}</p>
+          }
+  
+          <button
+            mat-flat-button
+            color="primary"
+            class="numberdle__confirmar"
+            (click)="confirmarIntento()"
+          >
+            Confirmar
+          </button>
+          </div>
+        } @else {
+          <div class="numberdle__resultado">
+            <p class="numberdle__mensaje">{{ mensaje }}</p>
+            <p>Puntaje: <strong>{{ puntosObtenidos }}</strong></p>
+            <p>Tiempo: <strong>{{ tiempoSegundos }}</strong> s</p>
+            <button mat-stroked-button (click)="iniciarPartida()">
+              <mat-icon>refresh</mat-icon>
+              Nueva partida
+            </button>
+            </div>
+        }
+    
+      </mat-card-content>
+    </mat-card>
+  </section>

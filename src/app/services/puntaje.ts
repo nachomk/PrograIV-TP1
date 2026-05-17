@@ -12,12 +12,20 @@ export class Puntajes {
       .insert([puntaje]);
   }
 
-  obtenerPorJuego(juego: string) {
-    return this.supabase.clienteSupabase
+  async obtenerPorJuego(juego: string): Promise<Puntaje[]> {
+
+    const { data, error } = await this.supabase.clienteSupabase
       .from('puntajesTabla')
       .select('*')
       .eq('juego', juego)
       .order('puntos', { ascending: false });
+  
+    if (error) {
+      console.error(error);
+      return [];
+    }
+  
+    return data as Puntaje[];
   }
 
   obtenerPorUsuario(email: string) {
@@ -26,5 +34,12 @@ export class Puntajes {
       .select('*')
       .eq('email_usuario', email)
       .order('fecha', { ascending: false });
+  }
+  async obtenerRankingPorJuego(juego: string) {
+    return await this.supabase.clienteSupabase
+      .from('puntajesTabla')
+      .select('*')
+      .eq('juego', juego)
+      .order('puntos', { ascending: false });
   }
 }

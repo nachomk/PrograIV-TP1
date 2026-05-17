@@ -2,6 +2,10 @@ import { Component } from '@angular/core';
 import { Supabase } from '../../services/supabase';
 import { Puntajes } from '../../services/puntaje';
 import { JuegoActivable } from '../../clases/juego-activable';
+import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 const PALABRAS = [
   'ANGULAR', 'PROGRAMA', 'COMPUTADORA', 'TECLADO', 'PANTALLA',
@@ -12,7 +16,8 @@ const MAX_ERRORES = 6;
 
 @Component({
   selector: 'app-ahorcado',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './ahorcado.html',
   styleUrl: './ahorcado.css',
 })
@@ -20,6 +25,7 @@ export class Ahorcado implements JuegoActivable {
   protected readonly abecedario = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
   protected readonly maxErrores = MAX_ERRORES;
   protected readonly vidasArray = Array.from({ length: MAX_ERRORES }, (_, i) => i);
+  protected puntosPartida = 0;
 
   protected palabra = '';
   protected letrasReveladas: string[] = [];
@@ -47,6 +53,7 @@ export class Ahorcado implements JuegoActivable {
     this.gano = false;
     this.tiempoInicio = Date.now();
     this.tiempoFinSegundos = 0;
+    this.puntosPartida = 0;
   }
 
   protected presionarLetra(letra: string): void {
@@ -86,11 +93,12 @@ export class Ahorcado implements JuegoActivable {
     if (!usuario?.email) return;
 
     const letrasAcertadas = this.letrasReveladas.filter(l => l !== '_').length;
+    this.puntosPartida = gano ? letrasAcertadas : 0;
 
     await this.puntajes.guardar({
       email_usuario: usuario.email,
       juego: 'ahorcado',
-      puntos: gano ? letrasAcertadas : 0,
+      puntos: this.puntosPartida,
       tiempo_segundos: this.tiempoFinSegundos,
     });
   }
